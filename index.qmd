@@ -32,6 +32,6 @@ listing:
 
 ## 프로젝트 기록 {.archive-title}
 
-::: {#selected}
-:::
+<div id="selected"></div>
+
 ::::
