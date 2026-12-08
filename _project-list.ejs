@@ -1,0 +1,10 @@
+<div class="project-list">
+<% for (const item of items) { %>
+  <article class="project-row">
+    <div class="project-meta"><%= item.program %><br><span><%= item.period %></span></div>
+    <div><h3><a href="<%= item.path %>"><%= item.title %></a></h3>
+    <p><%= item.description %></p></div>
+    <div class="topic-tag"><%= item.domain %></div>
+  </article>
+<% } %>
+</div>

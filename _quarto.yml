@@ -1,0 +1,39 @@
+project:
+  type: website
+  output-dir: _site
+  render:
+    - index.qmd
+    - about.qmd
+    - projects/index.qmd
+    - projects/*/index.qmd
+
+lang: ko
+website:
+  title: "Soonjae Lee"
+  site-url: https://soonjae-dev.github.io
+  description: "이순재의 데이터 분석 포트폴리오. 예측 모델의 결과와 검증 과정을 기록합니다."
+  search: true
+  open-graph: true
+  navbar:
+    background: "#fafbf7"
+    foreground: "#173e39"
+    left:
+      - text: 프로젝트
+        href: projects/index.qmd
+      - text: 소개
+        href: about.qmd
+    right:
+      - icon: github
+        href: https://github.com/soonjae-dev
+        aria-label: GitHub 프로필
+  page-footer:
+    left: "이순재 · Soonjae Lee"
+    right: "Built with Quarto"
+format:
+  html:
+    theme: cosmo
+    css: styles.css
+    toc: true
+    toc-title: 목차
+    date-format: "YYYY.MM.DD"
+    mainfont: "Inter, -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', sans-serif"

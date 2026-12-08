@@ -1,0 +1,11 @@
+---
+title: "이순재"
+subtitle: "Soonjae Lee"
+toc: false
+---
+
+충북대학교에서 물리학을 공부하며 데이터 분석과 머신러닝 프로젝트를 진행하고 있습니다. 예측 모델을 만들고 나면 두 가지를 확인합니다. 예측하는 순간에 정말 알 수 있었던 정보인지, 검증에서 얻은 결과가 새로운 데이터에서도 유지되는지입니다.
+
+태양광 발전량 예측에서는 예보가 공개된 시각과 전력 가격에 따라 달라지는 오차 비용을 살폈습니다. 난임 시술 예측에서는 데이터를 나누는 순서를 바꿔 교차검증 점수가 높게 나왔던 이유를 추적했습니다.
+
+[프로젝트 읽기](projects/index.qmd) · [GitHub](https://github.com/soonjae-dev) · [LinkedIn](https://www.linkedin.com/in/soonjaelee/)
