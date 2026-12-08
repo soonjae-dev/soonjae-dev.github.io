@@ -1,0 +1,11 @@
+---
+title: "프로젝트"
+description: "주제별로 살펴보는 데이터 분석 기록"
+toc: false
+listing:
+  contents: "*/index.qmd"
+  type: default
+  sort: "order asc"
+  categories: true
+  fields: [title, description, categories]
+---
