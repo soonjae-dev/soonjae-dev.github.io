@@ -1,0 +1,12 @@
+---
+title: "Gallery"
+subtitle: "사진 기록"
+toc: false
+---
+
+~~~{=html}
+<div id="photo-wall" class="photo-wall" aria-label="사진 목록"></div>
+<p id="photo-message" role="status">사진을 불러오는 중입니다.</p>
+<noscript>사진을 보려면 JavaScript를 켜 주세요.</noscript>
+<script src="gallery.js" defer></script>
+~~~

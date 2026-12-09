@@ -1,6 +1,6 @@
 ---
-title: "이순재"
-subtitle: "Soonjae Lee"
+title: "Profile"
+subtitle: "이순재 · Soonjae Lee"
 toc: false
 ---
 

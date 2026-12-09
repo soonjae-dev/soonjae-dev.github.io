@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex,nofollow">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' blob:; connect-src https://api.github.com; base-uri 'none'; form-action 'none'">
+<title>관리자 편집 · Soonjae Lee</title>
+<link rel="stylesheet" href="editor.css">
+<script src="editor.js" defer></script>
+</head>
+<body><main>
+<a href="/">← 홈페이지</a>
+<h1>관리자 편집</h1>
+<form id="login"><label for="token">GitHub 접근 토큰</label>
+<input id="token" type="password" autocomplete="off" required>
+<p>이 저장소에만 <code>Contents: Read and write</code> 권한을 준 fine-grained 토큰을 입력하세요. 토큰은 탭을 닫거나 로그아웃하면 지워집니다.</p>
+<a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noreferrer">GitHub에서 토큰 발급 ↗</a>
+<button>로그인</button></form>
+<section id="workspace" hidden>
+<div class="toolbar"><label for="page">편집할 페이지</label><button id="logout" type="button">로그아웃</button></div>
+<select id="page"><option value="about.qmd">Profile</option><option value="gallery-data.json">Gallery</option><option value="experience.qmd">Experience</option><option value="interests.qmd">Interests</option></select>
+<div id="prose"><label for="body">본문 · Markdown</label><textarea id="body" rows="16" spellcheck="false"></textarea></div>
+<div id="gallery" hidden><label for="files">사진 추가</label><input id="files" type="file" accept="image/jpeg,image/png,image/webp" multiple>
+<div id="photos"></div></div>
+<button id="publish" type="button">저장하고 게시</button></section>
+<p id="status" role="status" aria-live="polite"></p><a id="receipt" hidden target="_blank" rel="noreferrer">저장 기록 보기 ↗</a>
+</main></body></html>
