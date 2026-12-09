@@ -1,6 +1,25 @@
 (() => {
   const canvas = document.querySelector('.wave-field');
   const ctx = canvas.getContext('2d');
+  const themeToggle = document.querySelector('#theme-toggle');
+  const systemTheme = matchMedia('(prefers-color-scheme: dark)');
+  let preference;
+  try { preference = localStorage.getItem('home-theme'); } catch {}
+  let dark;
+  function applyTheme() {
+    dark = preference === 'dark' || (preference !== 'light' && systemTheme.matches);
+    document.documentElement.dataset.homeTheme = dark ? 'dark' : 'light';
+    themeToggle.textContent = dark ? '라이트 모드' : '다크 모드';
+  }
+  applyTheme();
+  themeToggle.hidden = false;
+  themeToggle.onclick = () => {
+    preference = dark ? 'light' : 'dark';
+    try { localStorage.setItem('home-theme', preference); } catch {}
+    applyTheme();
+    if (ctx) draw();
+  };
+  systemTheme.addEventListener('change', () => { applyTheme(); if (ctx) draw(); });
   if (!ctx) return;
   const toggle = document.querySelector('#motion-toggle');
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
@@ -13,8 +32,8 @@
     const w = canvas.clientWidth, h = canvas.clientHeight;
     const phase = elapsed / 6500;
     ctx.clearRect(0, 0, w, h);
-    for (let i = 0; i < 55; i++) {
-      const band = i / 54;
+    for (let i = 0; i < 43; i++) {
+      const band = i / 42;
       ctx.beginPath();
       for (let x = 0; x <= w + 5; x += 5) {
         const u = x / w;
@@ -23,7 +42,8 @@
         const y = h * (.65 + .15 * band + envelope * Math.sin(angle) + .055 * Math.sin(11 * u - band + phase * .45));
         if (x === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
       }
-      ctx.strokeStyle = 'rgba(171,183,221,' + (.11 + .19 * band) + ')';
+      ctx.strokeStyle = dark ? 'rgba(149,171,216,' + (.09 + .18 * band) + ')'
+                             : 'rgba(87,115,164,' + (.10 + .19 * band) + ')';
       ctx.lineWidth = .75;
       ctx.stroke();
     }

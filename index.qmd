@@ -2,12 +2,6 @@
 pagetitle: "이순재의 포트폴리오"
 page-layout: full
 toc: false
-listing:
-  id: selected
-  contents: projects/*/index.qmd
-  sort: "order asc"
-  fields: [title, description, program, period, domain, order]
-  template: _project-list.ejs
 ---
 
 ~~~{=html}
@@ -17,13 +11,12 @@ listing:
     <p class="byline">이순재 <span>/</span> Soonjae Lee</p>
     <h1 id="cover-title" lang="en">Where does<br>the model <em>break?</em></h1>
   </div>
-  <figure class="cover-photo"><img src="portrait.jpg" alt="이순재의 초상" fetchpriority="high" width="700" height="900"></figure>
-  <div class="cover-foot"><a href="#selected-work">프로젝트 보기 <span aria-hidden="true">↓</span></a>
-    <button id="motion-toggle" type="button" hidden>모션 멈춤</button></div>
+  <div class="cover-photo"><img src="portrait.jpg" alt="이순재" fetchpriority="high" width="1593" height="2047"></div>
+  <div class="cover-tools">
+    <button id="theme-toggle" type="button" hidden>다크 모드</button>
+    <button id="motion-toggle" type="button" hidden>모션 멈춤</button>
+    <a href="editor.html">관리자 편집</a>
+  </div>
 </section>
 <script src="waves.js" defer></script>
 ~~~
-
-## Selected projects {#selected-work}
-
-<div id="selected"></div>

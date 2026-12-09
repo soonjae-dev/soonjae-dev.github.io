@@ -4,6 +4,7 @@ project:
   resources:
     - waves.js
     - portrait.jpg
+    - portrait-mask.png
     - editor.html
     - editor.js
     - editor.css
