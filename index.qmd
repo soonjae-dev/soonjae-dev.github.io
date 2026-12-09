@@ -11,12 +11,12 @@ toc: false
     <p class="byline">이순재 <span>/</span> Soonjae Lee</p>
     <h1 id="cover-title" lang="en">Where does<br>the model <em>break?</em></h1>
   </div>
-  <div class="cover-photo"><img src="portrait.jpg" alt="이순재" fetchpriority="high" width="1593" height="2047"></div>
+  <div class="cover-photo"><img src="portrait.jpg?v=original" alt="이순재" fetchpriority="high" width="1593" height="2047"></div>
   <div class="cover-tools">
     <button id="theme-toggle" type="button" hidden>다크 모드</button>
     <button id="motion-toggle" type="button" hidden>모션 멈춤</button>
     <a href="editor.html">관리자 편집</a>
   </div>
 </section>
-<script src="waves.js" defer></script>
+<script src="waves.js?v=portrait-2" defer></script>
 ~~~
