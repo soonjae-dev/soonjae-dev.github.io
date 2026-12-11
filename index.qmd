@@ -2,21 +2,39 @@
 pagetitle: "이순재의 포트폴리오"
 page-layout: full
 toc: false
+navbar: false
+page-footer: false
 ---
 
 ~~~{=html}
 <section class="cover" aria-labelledby="cover-title">
-  <canvas class="wave-field" aria-hidden="true"></canvas>
-  <div class="cover-copy">
-    <p class="byline">이순재 <span>/</span> Soonjae Lee</p>
-    <h1 id="cover-title" lang="en">Where does<br>the model <em>break?</em></h1>
-  </div>
-  <div class="cover-photo"><img src="portrait.jpg?v=original" alt="이순재" fetchpriority="high" width="1593" height="2047"></div>
-  <div class="cover-tools">
-    <button id="theme-toggle" type="button" hidden>다크 모드</button>
-    <button id="motion-toggle" type="button" hidden>모션 멈춤</button>
-    <a href="editor.html">관리자 편집</a>
+  <canvas class="particles" aria-hidden="true"></canvas>
+  <div class="profile-home">
+    <a class="portrait" href="about.html" aria-label="이순재 프로필">
+      <img src="portrait.jpg?v=original" alt="이순재" width="1593" height="2047" fetchpriority="high">
+    </a>
+    <h1 id="cover-title" lang="en">Soonjae Lee</h1>
+    <p class="discipline" lang="en">Physics · Data Science</p>
+    <div class="social-links">
+      <a href="https://github.com/soonjae-dev" aria-label="GitHub" title="GitHub"><i class="bi bi-github" aria-hidden="true"></i></a>
+      <a href="https://www.linkedin.com/in/soonjaelee/" aria-label="LinkedIn" title="LinkedIn"><i class="bi bi-linkedin" aria-hidden="true"></i></a>
+    </div>
+    <nav class="home-links" aria-label="주 메뉴" lang="en">
+      <a href="about.html">Profile</a>
+      <a href="gallery.html">Gallery</a>
+      <a href="projects/">Projects</a>
+      <a href="experience.html">Experience</a>
+      <a href="interests.html">Interests</a>
+    </nav>
+    <div class="home-footer">
+      <span>Soonjae Lee © 2026</span>
+      <div class="home-tools">
+        <button id="theme-toggle" type="button" hidden><i class="bi" aria-hidden="true"></i></button>
+        <button id="motion-toggle" type="button" hidden><i class="bi" aria-hidden="true"></i></button>
+        <a href="editor.html" aria-label="관리자 편집" title="관리자 편집"><i class="bi bi-pencil" aria-hidden="true"></i></a>
+      </div>
+    </div>
   </div>
 </section>
-<script src="waves.js?v=portrait-2" defer></script>
+<script src="waves.js?v=indigo-1" defer></script>
 ~~~

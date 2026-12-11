@@ -1,76 +1,110 @@
 (() => {
-  const canvas = document.querySelector('.wave-field');
+  const canvas = document.querySelector('.particles');
   const ctx = canvas.getContext('2d');
-  const themeToggle = document.querySelector('#theme-toggle');
-  const systemTheme = matchMedia('(prefers-color-scheme: dark)');
+  const themeButton = document.querySelector('#theme-toggle');
+  const motionButton = document.querySelector('#motion-toggle');
+  const systemDark = matchMedia('(prefers-color-scheme: dark)');
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   let preference;
   try { preference = localStorage.getItem('home-theme'); } catch {}
   let dark;
-  function applyTheme() {
-    dark = preference === 'dark' || (preference !== 'light' && systemTheme.matches);
-    document.documentElement.dataset.homeTheme = dark ? 'dark' : 'light';
-    themeToggle.textContent = dark ? '라이트 모드' : '다크 모드';
+  let moving = !reduced.matches;
+  let width = 0, height = 0, range = 0;
+  let points = [];
+  let frame = 0, previous = 0;
+
+  function setButton(button, label, icon) {
+    button.title = label;
+    button.setAttribute('aria-label', label);
+    button.querySelector('i').className = 'bi bi-' + icon;
+    button.hidden = false;
   }
-  applyTheme();
-  themeToggle.hidden = false;
-  themeToggle.onclick = () => {
+
+  function applyTheme() {
+    dark = preference === 'dark' || (preference !== 'light' && systemDark.matches);
+    document.documentElement.dataset.homeTheme = dark ? 'dark' : 'light';
+    setButton(themeButton, dark ? '라이트 모드' : '다크 모드', dark ? 'sun' : 'moon');
+    if (ctx) draw();
+  }
+
+  function resize() {
+    width = canvas.clientWidth;
+    height = canvas.clientHeight;
+    const scale = Math.min(devicePixelRatio || 1, 2);
+    canvas.width = Math.round(width * scale);
+    canvas.height = Math.round(height * scale);
+    ctx.setTransform(scale, 0, 0, scale, 0, 0);
+    range = Math.min(155, Math.max(94, width * .14));
+    const count = Math.min(110, Math.ceil(width * height / (range * range * .29)));
+    points = Array.from({length: count}, () => {
+      const angle = Math.random() * Math.PI * 2;
+      const speed = 6 + Math.random() * 12;
+      return {
+        x: Math.random() * width, y: Math.random() * height,
+        vx: Math.cos(angle) * speed, vy: Math.sin(angle) * speed,
+        radius: 1 + Math.random() * 1.65
+      };
+    });
+    draw();
+  }
+
+  function draw() {
+    ctx.clearRect(0, 0, width, height);
+    ctx.strokeStyle = dark ? '#c7d6ef' : '#68528b';
+    ctx.fillStyle = dark ? '#e2e7fc' : '#594478';
+    ctx.lineWidth = .85;
+    for (let i = 0; i < points.length; i++) {
+      const a = points[i];
+      for (let j = 0; j < i; j++) {
+        const b = points[j];
+        const distance = Math.hypot(a.x - b.x, a.y - b.y);
+        if (distance >= range) continue;
+        ctx.globalAlpha = .35 * (1 - distance / range);
+        ctx.beginPath();
+        ctx.moveTo(a.x, a.y);
+        ctx.lineTo(b.x, b.y);
+        ctx.stroke();
+      }
+      ctx.globalAlpha = dark ? .8 : .58;
+      ctx.beginPath();
+      ctx.arc(a.x, a.y, a.radius, 0, Math.PI * 2);
+      ctx.fill();
+    }
+  }
+
+  function animate(now) {
+    if (now - previous >= 1000 / 30) {
+      const seconds = previous ? Math.min(now - previous, 80) / 1000 : 0;
+      previous = now;
+      for (const point of points) {
+        point.x += point.vx * seconds;
+        point.y += point.vy * seconds;
+        if (point.x < 0 || point.x > width) point.vx *= -1;
+        if (point.y < 0 || point.y > height) point.vy *= -1;
+      }
+      draw();
+    }
+    frame = requestAnimationFrame(animate);
+  }
+
+  function syncMotion() {
+    cancelAnimationFrame(frame);
+    previous = 0;
+    setButton(motionButton, moving ? '모션 멈춤' : '모션 재생', moving ? 'pause-fill' : 'play-fill');
+    if (moving && !document.hidden) frame = requestAnimationFrame(animate);
+  }
+
+  themeButton.onclick = () => {
     preference = dark ? 'light' : 'dark';
     try { localStorage.setItem('home-theme', preference); } catch {}
     applyTheme();
-    if (ctx) draw();
   };
-  systemTheme.addEventListener('change', () => { applyTheme(); if (ctx) draw(); });
+  systemDark.addEventListener('change', applyTheme);
+  applyTheme();
   if (!ctx) return;
-  const toggle = document.querySelector('#motion-toggle');
-  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-  let moving = !reduced.matches;
-  let visible = true;
-  let elapsed = 0;
-  let frame = 0;
-  let previous = 0;
-  function draw() {
-    const w = canvas.clientWidth, h = canvas.clientHeight;
-    const phase = elapsed / 6500;
-    ctx.clearRect(0, 0, w, h);
-    for (let i = 0; i < 43; i++) {
-      const band = i / 42;
-      ctx.beginPath();
-      for (let x = 0; x <= w + 5; x += 5) {
-        const u = x / w;
-        const envelope = .07 + .13 * Math.sin(u * Math.PI);
-        const angle = 6.1 * u + band * 2.7 + .35 * Math.sin(phase);
-        const y = h * (.65 + .15 * band + envelope * Math.sin(angle) + .055 * Math.sin(11 * u - band + phase * .45));
-        if (x === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
-      }
-      ctx.strokeStyle = dark ? 'rgba(149,171,216,' + (.09 + .18 * band) + ')'
-                             : 'rgba(87,115,164,' + (.10 + .19 * band) + ')';
-      ctx.lineWidth = .75;
-      ctx.stroke();
-    }
-  }
-  function tick(now) {
-    if (previous) elapsed += Math.min(80, now - previous);
-    previous = now;
-    draw();
-    frame = requestAnimationFrame(tick);
-  }
-  function sync() {
-    cancelAnimationFrame(frame);
-    previous = 0;
-    toggle.textContent = moving ? 'Ⅱ  모션 멈춤' : '▷  모션 재생';
-    if (moving && visible && !document.hidden) frame = requestAnimationFrame(tick);
-  }
-  new ResizeObserver(() => {
-    const scale = Math.min(devicePixelRatio || 1, 2);
-    canvas.width = Math.round(canvas.clientWidth * scale);
-    canvas.height = Math.round(canvas.clientHeight * scale);
-    ctx.setTransform(scale, 0, 0, scale, 0, 0);
-    draw();
-  }).observe(canvas);
-  new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; sync(); }).observe(canvas);
-  toggle.hidden = false;
-  toggle.onclick = () => { moving = !moving; sync(); };
-  reduced.addEventListener('change', () => { moving = !reduced.matches; sync(); });
-  document.addEventListener('visibilitychange', sync);
-  sync();
+  motionButton.onclick = () => { moving = !moving; syncMotion(); };
+  reduced.addEventListener('change', () => { moving = !reduced.matches; syncMotion(); });
+  document.addEventListener('visibilitychange', syncMotion);
+  new ResizeObserver(resize).observe(canvas);
+  syncMotion();
 })();

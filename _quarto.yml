@@ -50,7 +50,7 @@ format:
     theme: cosmo
     include-in-header:
       text: |
-        <link rel="stylesheet" href="/styles.css?v=portrait-2">
+        <link rel="stylesheet" href="/styles.css?v=indigo-1">
     toc: true
     toc-title: 목차
     date-format: "YYYY.MM.DD"
