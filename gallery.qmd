@@ -1,5 +1,5 @@
 ---
-title: "Gallery"
+title: "Photos"
 subtitle: "사진 기록"
 toc: false
 ---

@@ -18,6 +18,7 @@ project:
     - gallery.qmd
     - experience.qmd
     - interests.qmd
+    - blog.qmd
     - projects/index.qmd
     - projects/*/index.qmd
 
@@ -32,16 +33,14 @@ website:
     background: "#0c0d10"
     foreground: "#f4f1ea"
     right:
-      - text: Profile
+      - text: About
         href: about.qmd
-      - text: Gallery
-        href: gallery.qmd
       - text: Projects
         href: projects/index.qmd
-      - text: Experience
-        href: experience.qmd
-      - text: Interests
-        href: interests.qmd
+      - text: Photos
+        href: gallery.qmd
+      - text: Blog
+        href: blog.qmd
   page-footer:
     left: "이순재 · Soonjae Lee"
     right: "[관리자 편집](/editor.html)"
@@ -50,7 +49,7 @@ format:
     theme: cosmo
     include-in-header:
       text: |
-        <link rel="stylesheet" href="/styles.css?v=indigo-1">
+        <link rel="stylesheet" href="/styles.css?v=indigo-2">
     toc: true
     toc-title: 목차
     date-format: "YYYY.MM.DD"

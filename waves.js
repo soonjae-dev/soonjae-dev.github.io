@@ -1,6 +1,7 @@
 (() => {
   const canvas = document.querySelector('.particles');
   const ctx = canvas.getContext('2d');
+  const portrait = document.querySelector('.portrait');
   const themeButton = document.querySelector('#theme-toggle');
   const motionButton = document.querySelector('#motion-toggle');
   const systemDark = matchMedia('(prefers-color-scheme: dark)');
@@ -11,6 +12,7 @@
   let moving = !reduced.matches;
   let width = 0, height = 0, range = 0;
   let points = [];
+  let portraitFade;
   let frame = 0, previous = 0;
 
   function setButton(button, label, icon) {
@@ -25,6 +27,22 @@
     document.documentElement.dataset.homeTheme = dark ? 'dark' : 'light';
     setButton(themeButton, dark ? '라이트 모드' : '다크 모드', dark ? 'sun' : 'moon');
     if (ctx) draw();
+  }
+
+  // Keep the entire portrait clear, including lines crossing it from either side.
+  function updatePortraitFade() {
+    const photo = portrait.getBoundingClientRect();
+    const field = canvas.getBoundingClientRect();
+    const x = photo.left + photo.width / 2 - field.left;
+    const y = photo.top + photo.height / 2 - field.top;
+    const clearRadius = photo.width / 2 + 10;
+    const fadeWidth = Math.min(132, Math.max(64, field.width * .14));
+    portraitFade = ctx.createRadialGradient(x, y, clearRadius, x, y, clearRadius + fadeWidth);
+    portraitFade.addColorStop(0, '#000');
+    portraitFade.addColorStop(.25, 'rgba(0,0,0,.88)');
+    portraitFade.addColorStop(.75, 'rgba(0,0,0,.12)');
+    portraitFade.addColorStop(1, 'transparent');
+    draw();
   }
 
   function resize() {
@@ -45,7 +63,7 @@
         radius: 1 + Math.random() * 1.65
       };
     });
-    draw();
+    updatePortraitFade();
   }
 
   function draw() {
@@ -69,6 +87,14 @@
       ctx.beginPath();
       ctx.arc(a.x, a.y, a.radius, 0, Math.PI * 2);
       ctx.fill();
+    }
+    if (portraitFade) {
+      ctx.save();
+      ctx.globalCompositeOperation = 'destination-out';
+      ctx.globalAlpha = 1;
+      ctx.fillStyle = portraitFade;
+      ctx.fillRect(0, 0, width, height);
+      ctx.restore();
     }
   }
 
@@ -106,5 +132,6 @@
   reduced.addEventListener('change', () => { moving = !reduced.matches; syncMotion(); });
   document.addEventListener('visibilitychange', syncMotion);
   new ResizeObserver(resize).observe(canvas);
+  new ResizeObserver(updatePortraitFade).observe(document.querySelector('.profile-home'));
   syncMotion();
 })();

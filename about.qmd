@@ -1,5 +1,5 @@
 ---
-title: "Profile"
+title: "About"
 subtitle: "이순재 · Soonjae Lee"
 toc: false
 ---
@@ -8,4 +8,4 @@ toc: false
 
 태양광 발전량 예측에서는 예보가 공개된 시각과 전력 가격에 따라 달라지는 오차 비용을 살폈습니다. 난임 시술 예측에서는 데이터를 나누는 순서를 바꿔 교차검증 점수가 높게 나왔던 이유를 추적했습니다.
 
-[프로젝트 읽기](projects/index.qmd) · [GitHub](https://github.com/soonjae-dev) · [LinkedIn](https://www.linkedin.com/in/soonjaelee/)
+[활동 이력](experience.qmd) · [프로젝트 읽기](projects/index.qmd) · [GitHub](https://github.com/soonjae-dev) · [LinkedIn](https://www.linkedin.com/in/soonjaelee/)
