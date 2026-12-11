@@ -69,15 +69,35 @@ html[data-home-theme="dark"] .portrait img {
   margin: min(4dvh,29px) 0 0; letter-spacing: -1px; color: var(--home-text);
 }
 .discipline { font-size: 18.5px; margin: min(1.6dvh,12px) 0 0; color: var(--home-detail); }
-.social-links, .home-links, .home-tools { display: flex; align-items: center; justify-content: center; }
-.social-links { margin-top: min(2.4dvh,17px); gap: 2px; }
-.social-links a, .home-tools :is(button,a) {
-  display: grid; place-items: center; width: 40px; height: 40px;
-  color: var(--home-text); border: 0; background: none; padding: 0;
+.home-links, .home-tools { display: flex; align-items: center; justify-content: center; }
+.social-links {
+  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
+  width: min(490px, 100%); gap: 10px; margin: min(3.3dvh,24px) auto 0;
+}
+.social-links .email { --brand: #a63632; }
+.social-links .github { --brand: #262933; }
+.social-links .instagram { --brand: #a62e76; }
+.social-links .linkedin { --brand: #0a66b3; }
+html[data-home-theme="dark"] .social-links .email { --brand: #ffaba4; }
+html[data-home-theme="dark"] .social-links .github { --brand: #f1f2f6; }
+html[data-home-theme="dark"] .social-links .instagram { --brand: #ffa6d5; }
+html[data-home-theme="dark"] .social-links .linkedin { --brand: #8fcaff; }
+.social-links a {
+  display: flex; align-items: center; justify-content: center; gap: 8px;
+  min-height: 36px; border-radius: 7px; font-size: 14px; font-weight: 500;
+  color: var(--brand);
+  background: color-mix(in srgb, var(--brand) 6%, var(--home-bg));
+  border: 1px solid color-mix(in srgb, var(--brand) 22%, var(--home-bg));
+}
+.social-links a:hover, .social-links a:focus-visible {
+  background: color-mix(in srgb, var(--brand) 13%, var(--home-bg)); border-color: var(--brand);
+}
+.social-links i { display: flex; font-size: 16px; }
+.home-tools :is(button,a) {
+  display: grid; place-items: center; border: 0; background: none; padding: 0;
 }
 .home-tools button[hidden] { display: none; }
-.social-links i, .home-tools i { display: flex; }
-.social-links a { font-size: 17px; }
+.home-tools i { display: flex; }
 .home-links {
   margin-top: min(6dvh,43px); column-gap: clamp(18px,3.4vw,34px);
   flex-wrap: wrap; font-size: 20px;
@@ -95,7 +115,10 @@ html[data-home-theme="dark"] .portrait img {
 }
 .home-tools { margin-top: 2px; }
 .home-tools :is(a,button) { color: inherit; font-size: 14px; width: 36px; height: 36px; }
-.home-tools :is(a,button):hover, .social-links a:hover { color: var(--home-link); }
+.home-tools :is(a,button):hover { color: var(--home-link); }
+@media (max-width: 510px) {
+  .social-links { grid-template-columns: repeat(2, minmax(0, 1fr)); width: min(290px,100%); gap: 8px; }
+}
 @media (max-width: 575px) {
   .home-links { max-width: 340px; margin-inline: auto; column-gap: clamp(12px,5vw,24px); font-size: clamp(16px,4.6vw,18px); }
   .home-footer { width: min(320px,100%); margin-inline: auto; }
@@ -105,6 +128,7 @@ html[data-home-theme="dark"] .portrait img {
   .cover h1 { margin-top: 1.6dvh; font-size: 29px; }
   .discipline { font-size: 16px; margin-top: 4px; }
   .social-links, .home-links { margin-top: 1dvh; }
+  .social-links a { min-height: 30px; }
   .home-links { font-size: 16px; }
   .home-links a { padding: 6px 0; }
   .home-footer { display: flex; align-items: center; justify-content: center; gap: 12px; margin-top: 2dvh; padding-top: 1.5dvh; }

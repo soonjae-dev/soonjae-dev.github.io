@@ -15,9 +15,11 @@ page-footer: false
     </a>
     <h1 id="cover-title" lang="en">Soonjae Lee</h1>
     <p class="discipline" lang="en">Physics · Data Science</p>
-    <div class="social-links">
-      <a href="https://github.com/soonjae-dev" aria-label="GitHub" title="GitHub"><i class="bi bi-github" aria-hidden="true"></i></a>
-      <a href="https://www.linkedin.com/in/soonjaelee/" aria-label="LinkedIn" title="LinkedIn"><i class="bi bi-linkedin" aria-hidden="true"></i></a>
+    <div class="social-links" role="group" aria-label="연락처" lang="en">
+      <a class="email" href="mailto:soonjae.dev@gmail.com"><i class="bi bi-envelope-fill" aria-hidden="true"></i>Email</a>
+      <a class="github" href="https://github.com/soonjae-dev"><i class="bi bi-github" aria-hidden="true"></i>GitHub</a>
+      <a class="instagram" href="https://www.instagram.com/lazencax/"><i class="bi bi-instagram" aria-hidden="true"></i>Instagram</a>
+      <a class="linkedin" href="https://www.linkedin.com/in/soonjaelee/"><i class="bi bi-linkedin" aria-hidden="true"></i>LinkedIn</a>
     </div>
     <nav class="home-links" aria-label="주 메뉴" lang="en">
       <a href="about.html">About</a>
