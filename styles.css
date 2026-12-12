@@ -150,3 +150,6 @@ html[data-home-theme="dark"] .social-links .linkedin { --brand: #8fcaff; }
   .home-links a { min-height: 32px; }
   .home-footer { display: flex; align-items: center; justify-content: center; gap: 12px; margin-top: 2dvh; padding-top: 1.5dvh; }
 }
+
+/* Leave the desktop layout intact after a phone is rotated or resized. */
+.phone-tabs, .phone-brand, .phone-theme, .phone-heading { display: none; }
